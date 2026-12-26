@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/jeka-dev/jeka/master/docs/images/plugins/pmd.png" alt="PMD + JeKa" width="360">
+
 # PMD plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pmd-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pmd-plugin/actions/workflows/main.yml)
