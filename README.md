@@ -24,6 +24,10 @@ jeka.classpath=dev.jeka:pmd-plugin:0.12.0-0
 @pmd=on
 ```
 
+`@pmd=on` [initializes the
+plugin](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) automatically, on every
+run of `jeka`: PMD runs with the quality checks of the project.
+
 Then:
 
 - `jeka project: build` cleans, compiles, tests, packs, then runs the quality checks, now including PMD;
