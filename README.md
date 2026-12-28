@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/jeka-dev/jeka/master/docs/images/plugins/pmd.png" alt="PMD + JeKa" width="360">
 
-# PMD plugin for JeKa
+# PMD Plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pmd-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pmd-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fdev%2Fjeka%2Fpmd-plugin%2Fmaven-metadata.xml&query=%2F%2Frelease&label=maven-central&color=orange)](https://central.sonatype.com/artifact/dev.jeka/pmd-plugin)
@@ -29,7 +29,7 @@ rules from a SonarQube project.
 | `jeka project: build` | Doesn't run PMD. | Runs PMD, after the tests and the packaging. |
 | `jeka pmd: importSonarRules` | Imports the rules. | Same. |
 
-## How to Use
+## Configuration
 
 Add the plugin and activate it in the *jeka.properties* file of your project:
 
@@ -124,7 +124,7 @@ By default, the check fails on any violation.
 A file that PMD can't analyze also fails the check, unless `failOnViolation` is `false`: its violations are unknown.
 An invalid ruleset always fails.
 
-### Properties
+## Properties
 
 | Property | Default | Description |
 |---|---|---|
@@ -141,14 +141,14 @@ Properties can also be passed on the command line: `jeka pmd: check failOnViolat
 
 Run `jeka pmd: --doc` for the KBean documentation.
 
-### Commands
+## Commands
 
 | Command | Description |
 |---|---|
 | `pmd: check` | Checks the main Java sources of the project, or of the base when there is no project. |
 | `pmd: importSonarRules` | Writes `config/pmd/ruleset.xml` from the Java quality profile of the SonarQube project at `sonarUrl`. |
 
-### What is checked
+## What Is Checked
 
 - **project** (`@project=on`, or a `src` dir): the main Java sources (`src/main/java` by default). Generated sources and
   test sources are not checked. The check is added to the project quality checks, run by `project: build` and
@@ -159,23 +159,23 @@ Run `jeka pmd: --doc` for the KBean documentation.
 PMD resolves types with the compile dependencies and the compiled classes. `pmd: check` doesn't compile a project: if it
 has generated sources, compile it first, or run `project: build`, for the most accurate results.
 
-### Reports
+## Reports
 
 Reports are written in `jeka-output/pmd`: `pmd-report.xml` (the PMD XML format, read by CI tools and SonarQube) and
 `pmd-report.html`, where each violation links to the documentation of its rule.
 
-### Up-to-date check
+## Up-to-Date Check
 
 PMD doesn't run again when the checked sources, the rulesets (and the other files of their directory, unless it is the
 base dir), the dependencies, the compiled classes and the PMD version are unchanged since the last run: the previous
 report is evaluated again, with the current `failOnViolation` and `maxViolations`. The checksum is stored in
 `.jeka-work/pmd`.
 
-### How it runs
+## How It Runs
 
 PMD runs in a separate JVM, with the Java running JeKa, so that its libraries can't conflict with those of your build.
 
-## Programmatic Use
+## Programmatic Usage
 
 `JkPmd` runs PMD on any sources. For example, to also check the test sources, without failing the build:
 
@@ -203,7 +203,7 @@ class Build extends KBean {
 
 `JkPmd.importSonarRules` imports the rules of a SonarQube project in the file of your choice.
 
-## Samples
+## Examples
 
 - [samples/project-passing](samples/project-passing): a project with its own `config/pmd/ruleset.xml`.
   `jeka project: build` passes.
