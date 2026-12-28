@@ -15,6 +15,20 @@ rules from a SonarQube project.
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.1.*
 
+## Initialization
+
+**Optional.** Its own methods work without it. Initialize the plugin to run it as part of the project build. Either:
+
+- add `@pmd=on` to *jeka.properties*, to [initialize it](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) on every run of `jeka`;
+- or name it on the command line, to initialize it for that run only: `jeka project: build pmd:`.
+
+| Command | Without initialization | With initialization |
+|---|---|---|
+| `jeka pmd: check` | Runs PMD. | Same. |
+| `jeka project: checkQuality` | Doesn't run PMD. | Runs PMD. |
+| `jeka project: build` | Doesn't run PMD. | Runs PMD, after the tests and the packaging. |
+| `jeka pmd: importSonarRules` | Imports the rules. | Same. |
+
 ## How to Use
 
 Add the plugin and activate it in the *jeka.properties* file of your project:
@@ -24,9 +38,7 @@ jeka.classpath=dev.jeka:pmd-plugin:0.12.0-0
 @pmd=on
 ```
 
-`@pmd=on` [initializes the
-plugin](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) automatically, on every
-run of `jeka`: PMD runs with the quality checks of the project.
+`@pmd=on` is optional: see [Initialization](#initialization).
 
 Then:
 
