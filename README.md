@@ -31,7 +31,7 @@ rules from a SonarQube project.
 
 ## Configuration
 
-Add the plugin and activate it in the *jeka.properties* file of your project:
+Add the plugin and initialize it in the *jeka.properties* file of your project:
 
 ```properties
 jeka.classpath=dev.jeka:pmd-plugin:0.12.0-0
