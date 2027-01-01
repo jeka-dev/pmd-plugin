@@ -9,7 +9,7 @@
 
 Run [PMD](https://pmd.github.io) on JeKa projects.
 
-The `pmd` KBean finds common programming flaws in the main Java sources of a `project` (or of a `base`), prints the
+The `pmd` KBean finds common programming flaws in the main Java sources of a `project` (or the code of `jeka-src`, without project), prints the
 violations, writes XML and HTML reports, and fails the build when there are too many violations. It can also import its
 rules from a SonarQube project.
 
@@ -128,7 +128,7 @@ An invalid ruleset always fails.
 
 | Property | Default | Description |
 |---|---|---|
-| `@pmd.version` | `7.30.0` | PMD version, 7 or above, resolved against `net.sourceforge.pmd:pmd-java`. |
+| `@pmd.pmdVersion` | `7.30.0` | PMD version, 7 or above, resolved against `net.sourceforge.pmd:pmd-java`. |
 | `@pmd.rulesets` | see above | Comma-separated ruleset files or rulesets shipped with PMD. |
 | `@pmd.minimumPriority` | `5` | Lowest priority of the rules to apply, from 1 (only the most important rules) to 5 (all rules). |
 | `@pmd.failOnViolation` | `true` | If `false`, violations are only printed. |
@@ -136,6 +136,8 @@ An invalid ruleset always fails.
 | `@pmd.javaVersion` | see description | Java version of the sources, as `21`, or `26-preview` for preview features. By default, `@project.javaVersion` when it is set, the latest version known by PMD otherwise. |
 | `@pmd.htmlReport` | `true` | Also writes an HTML report. |
 | `@pmd.sonarUrl` | | URL of the SonarQube project read by `importSonarRules`. |
+
+With version `0.12.0-0` or older, `pmdVersion` is named `version`.
 
 Properties can also be passed on the command line: `jeka pmd: check failOnViolation=false`.
 
@@ -145,7 +147,7 @@ Run `jeka pmd: --doc` for the KBean documentation.
 
 | Command | Description |
 |---|---|
-| `pmd: check` | Checks the main Java sources of the project, or of the base when there is no project. |
+| `pmd: check` | Checks the main Java sources of the project, or the code of `jeka-src` when there is no project. |
 | `pmd: importSonarRules` | Writes `config/pmd/ruleset.xml` from the Java quality profile of the SonarQube project at `sonarUrl`. |
 
 ## What Is Checked

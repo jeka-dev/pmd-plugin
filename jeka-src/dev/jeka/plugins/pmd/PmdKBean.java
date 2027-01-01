@@ -35,7 +35,7 @@ import java.util.List;
 @JkDoc("""
         Finds common programming flaws in Java sources with PMD.
 
-        Checks the main Java sources of the 'project' KBean, or of the 'base' KBean when there is no project.
+        Checks the main Java sources of the 'project' KBean, or the code of 'jeka-src' (KBean 'jekasrc') when there is no project.
         For a project, the check is added to its quality checks, run by 'project: build' and 'project: checkQuality'.
         PMD is downloaded on first use. Reports are written in 'jeka-output/pmd'.""")
 @JkDocUrl("https://github.com/jeka-dev/pmd-plugin")
@@ -43,7 +43,7 @@ public class PmdKBean extends KBean {
 
     @JkDoc("Version of PMD to run (7 or above), resolved against 'net.sourceforge.pmd:pmd-java'.")
     @JkDepSuggest(versionOnly = true, hint = "net.sourceforge.pmd:pmd-java:")
-    public String version = JkPmd.DEFAULT_VERSION;
+    public String pmdVersion = JkPmd.DEFAULT_VERSION;
 
     @JkDoc("Comma-separated PMD rulesets: file paths relative to the base dir, or rulesets shipped with PMD, " +
             "such as 'category/java/errorprone.xml'. " +
@@ -71,7 +71,7 @@ public class PmdKBean extends KBean {
             "such as 'https://sonar.my.org/dashboard?id=my-project'.")
     public String sonarUrl;
 
-    @JkDoc("Checks the main Java sources of the project, or of the base when there is no project.")
+    @JkDoc("Checks the main Java sources of the project, or the code of jeka-src when there is no project.")
     public void check() {
         if (getRunbase().getBuildableKBeanClass() == ProjectKBean.class) {
             check(load(ProjectKBean.class).project);
@@ -120,7 +120,7 @@ public class PmdKBean extends KBean {
 
     private JkPmd pmd() {
         return JkPmd.of(getRunbase().getDependencyResolver())
-                .setVersion(version)
+                .setVersion(pmdVersion)
                 .setRulesets(rulesets == null ? new String[0] : rulesets.split(","))
                 .setMinimumPriority(minimumPriority)
                 .setFailOnViolation(failOnViolation)
