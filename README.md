@@ -13,7 +13,7 @@ The `pmd` KBean finds common programming flaws in the main Java sources of a `pr
 violations, writes XML and HTML reports, and fails the build when there are too many violations. It can also import its
 rules from a SonarQube project.
 
-*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.1.*
+*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.5.*
 
 ## Initialization
 
@@ -34,7 +34,7 @@ rules from a SonarQube project.
 Add the plugin and initialize it in the *jeka.properties* file of your project:
 
 ```properties
-jeka.classpath=dev.jeka:pmd-plugin:0.12.0-0
+jeka.classpath=dev.jeka:pmd-plugin:0.12.5-0
 @pmd=on
 ```
 
